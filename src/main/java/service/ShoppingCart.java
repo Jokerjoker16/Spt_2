@@ -1,5 +1,4 @@
 package service;
-import model.Discountable;
 import model.Food;
 
 public class ShoppingCart {
@@ -21,10 +20,8 @@ public class ShoppingCart {
         double total = 0.0;
         for (Food item : items) {
             double itemPrice = item.getAmount() * item.getPrice();
-            if (item instanceof Discountable) {
-                double discountPercent = ((Discountable) item).getDiscount();
-                itemPrice -= itemPrice * discountPercent / 100.0;
-            }
+            double discountPercent = item.getDiscount();
+            itemPrice -= itemPrice * discountPercent / 100.0;
             total += itemPrice;
         }
         return total;

@@ -22,4 +22,8 @@ public abstract class Food {
     public boolean isVegetarian() {
         return isVegetarian;
     }
+
+    public double getDiscount() {
+        return 0.0;
+    }
 }
